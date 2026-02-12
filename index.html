@@ -1,0 +1,1109 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA VOYAGES | Viajes Exclusivos de Autor</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #ffffff;
+            --accent-color: #D4AF37; /* Dorado Mate / Champán */
+            --bg-color: #FDFDFD;
+            --text-color: #333333;
+            --text-light: #777777;
+            
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Lato', sans-serif;
+            
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 120px 0;
+        }
+
+        /* ==========================================================================
+           UTILITIES & ANIMATIONS
+           ========================================================================== */
+        .text-center { text-align: center; }
+        .text-accent { color: var(--accent-color); }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Botón Principal */
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 1;
+            transition: var(--transition-smooth);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .btn:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn:hover::before {
+            transform: scaleY(1);
+        }
+
+        .btn-light {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+        .btn-light::before {
+            background-color: var(--secondary-color);
+        }
+        .btn-light:hover {
+            color: var(--primary-color);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================================================
+           HEADER & NAVEGACIÓN
+           ========================================================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+            background: transparent;
+            color: var(--secondary-color);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 20px 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            color: var(--primary-color);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: var(--accent-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background-color: var(--accent-color);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Submenú */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background-color: #fff;
+            min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+            padding: 15px 0;
+            border-top: 2px solid var(--accent-color);
+            text-align: center;
+        }
+
+        .dropdown::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dropdown a:hover {
+            color: var(--accent-color);
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--secondary-color);
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            display: block;
+            color: var(--accent-color);
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* ==========================================================================
+           FILOSOFÍA / ABOUT
+           ========================================================================== */
+        .philosophy-text {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        .philosophy-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-top: 40px;
+            display: block;
+        }
+
+        /* ==========================================================================
+           COLECCIÓN DE DESTINOS
+           ========================================================================== */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .dest-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            cursor: pointer;
+            group: dest-card;
+        }
+
+        .dest-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px 30px;
+            color: var(--secondary-color);
+        }
+
+        .dest-location {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .dest-title {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            transition-delay: 0.1s;
+        }
+
+        .dest-card:hover .dest-img {
+            transform: scale(1.08);
+        }
+
+        .dest-card:hover .dest-location,
+        .dest-card:hover .dest-title {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           ✨ CONCIERGE IA (GEMINI API INTEGRATION)
+           ========================================================================== */
+        .ai-section {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, rgba(26, 26, 26, 1) 70%);
+            z-index: 1;
+        }
+
+        .ai-container {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ai-input-wrapper {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .ai-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--secondary-color);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            padding: 25px;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 150px;
+            transition: var(--transition-smooth);
+            margin-bottom: 20px;
+        }
+
+        .ai-textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .ai-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            font-style: italic;
+        }
+
+        .ai-result-box {
+            margin-top: 40px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 3px solid var(--accent-color);
+            display: none;
+            text-align: left;
+            font-family: var(--font-body);
+            line-height: 1.8;
+            color: #eee;
+            animation: fadeIn 1s ease;
+        }
+
+        .ai-result-box h3 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .ai-result-box b {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .ai-loading {
+            display: none;
+            margin-top: 30px;
+            color: var(--accent-color);
+            font-style: italic;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           SERVICIOS EXCLUSIVOS
+           ========================================================================== */
+        .services-section {
+            background-color: #f7f7f7;
+        }
+
+        .services-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .services-content {
+            flex: 1;
+        }
+
+        .services-image {
+            flex: 1;
+            height: 600px;
+        }
+
+        .services-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-item {
+            margin-bottom: 40px;
+            border-left: 1px solid #ddd;
+            padding-left: 30px;
+            transition: var(--transition-smooth);
+        }
+
+        .service-item:hover {
+            border-left-color: var(--accent-color);
+        }
+
+        .service-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .service-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           CONTACTO & FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 100px 0 40px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            letter-spacing: 3px;
+        }
+        
+        .footer-logo span { color: var(--accent-color); }
+
+        .footer-links {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .footer-links div h5 {
+            color: var(--secondary-color);
+            font-size: 1rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links ul li a {
+            color: #999;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-form input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #555;
+            padding: 12px 0;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-family: var(--font-body);
+        }
+
+        .contact-form input:focus {
+            outline: none;
+            border-bottom-color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            color: #777;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .message-box {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            z-index: 2000;
+            transition: bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .message-box.show {
+            bottom: 40px;
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-wrapper { flex-direction: column; }
+            .services-image { height: 400px; width: 100%; order: -1; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .footer-links { flex-direction: column; gap: 40px; margin: 40px 0; }
+            .ai-textarea { font-size: 1rem; }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                justify-content: center;
+                transition: right 0.5s ease;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-link { color: var(--secondary-color); font-size: 1.2rem; }
+            .menu-toggle { display: block; z-index: 1001; }
+            .hero-title { font-size: 3rem; }
+            .destinations-grid { grid-template-columns: 1fr; }
+            .dropdown { position: static; transform: none; background: transparent; box-shadow: none; display: none; opacity: 1; visibility: visible; border: none; }
+            .nav-item:hover .dropdown { display: block; }
+            .dropdown a { color: #aaa; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navegación -->
+    <header id="main-header">
+        <a href="#" class="logo">AURA<span>.</span></a>
+        
+        <nav>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item"><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li class="nav-item">
+                    <a href="#experiencias" class="nav-link">Experiencias <span style="font-size: 0.6rem; margin-left: 5px;">▼</span></a>
+                    <div class="dropdown">
+                        <a href="#safaris">Safaris Privados</a>
+                        <a href="#islas">Retiros en Islas</a>
+                        <a href="#villas">Villas Exclusivas</a>
+                        <a href="#yates">Chárter de Yates</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="#concierge-ia" class="nav-link" style="color: var(--accent-color);">✨ Concierge IA</a></li>
+                <li class="nav-item"><a href="#servicios" class="nav-link">Privilege</a></li>
+                <li class="nav-item"><a href="#contacto" class="btn btn-light" style="margin-left: 20px;">Contactar</a></li>
+            </ul>
+        </nav>
+
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content fade-in-up">
+            <span class="hero-subtitle">Alta Costura en Viajes</span>
+            <h1 class="hero-title">El mundo, a su medida.</h1>
+            <a href="#experiencias" class="btn btn-light">Descubrir la Colección</a>
+        </div>
+    </section>
+
+    <!-- Sección Filosofía -->
+    <section id="filosofia" class="section-padding">
+        <div class="container text-center">
+            <div class="philosophy-text fade-in-up">
+                <span class="text-accent" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; display: block; margin-bottom: 20px;">Nuestra Esencia</span>
+                <h2>No vendemos destinos.<br>Diseñamos tiempo e intimidad.</h2>
+                <p>En AURA, entendemos que el verdadero lujo hoy en día es el espacio, el silencio y el acceso a lo inaccesible. Nos especializamos en abrir puertas que otros ni siquiera saben que existen.</p>
+                <p>Cada itinerario es una obra de arte, trazada a mano para reflejar su forma única de ver el mundo. Sin fricciones, sin esperas, solo la pura esencia del descubrimiento.</p>
+                <span class="signature">La Dirección</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Colección (Destinos) -->
+    <section id="experiencias" class="section-padding" style="background-color: #fff;">
+        <div class="container">
+            <div class="text-center fade-in-up">
+                <span class="text-accent" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Colección 2024</span>
+                <h2 style="font-size: 2.5rem; margin-top: 10px;">Retiros Seleccionados</h2>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Destino 1 -->
+                <div class="dest-card fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=2070&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Japón</span>
+                        <h3 class="dest-title">Santuario en Kyoto</h3>
+                    </div>
+                </div>
+                <!-- Destino 2 -->
+                <div class="dest-card fade-in-up" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=2065&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Océano Índico</span>
+                        <h3 class="dest-title">Atolón Privado</h3>
+                    </div>
+                </div>
+                <!-- Destino 3 -->
+                <div class="dest-card fade-in-up" style="transition-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1533682805518-48d1f5e8cd3e?q=80&w=1974&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Italia</span>
+                        <h3 class="dest-title">Villa Amalfitana</h3>
+                    </div>
+                </div>
+                 <!-- Destino 4 -->
+                 <div class="dest-card fade-in-up">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?q=80&w=2068&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Tanzania</span>
+                        <h3 class="dest-title">Serengeti Exclusive</h3>
+                    </div>
+                </div>
+                 <!-- Destino 5 -->
+                 <div class="dest-card fade-in-up" style="transition-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Emiratos</span>
+                        <h3 class="dest-title">Oasis Urbano</h3>
+                    </div>
+                </div>
+                 <!-- Destino 6 -->
+                 <div class="dest-card fade-in-up" style="transition-delay: 0.4s;">
+                    <img src="https://images.unsplash.com/photo-1469796466635-455ede028aca?q=80&w=2070&auto=format&fit=crop" alt="" class="dest-img">
+                    <div class="dest-overlay">
+                        <span class="dest-location">Suiza</span>
+                        <h3 class="dest-title">Chalet St. Moritz</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center" style="margin-top: 60px;">
+                <a href="#contacto" class="btn">Solicitar Catálogo Completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ SECCIÓN CONCIERGE IA (GEMINI API) ✨ -->
+    <section id="concierge-ia" class="section-padding ai-section">
+        <div class="container text-center ai-container">
+            <div class="fade-in-up">
+                <span class="text-accent" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Inteligencia Exclusiva</span>
+                <h2 style="font-size: 2.5rem; margin-top: 10px; color: var(--secondary-color);">✨ Su Diseñador de Viajes Personal</h2>
+                <p style="color: #aaa; margin-top: 15px; font-size: 1.1rem; max-width: 600px; margin-inline: auto;">
+                    Describa el estado de ánimo, las sensaciones o la experiencia de desconexión que busca. Nuestra IA diseñará al instante una propuesta sumamente exclusiva y poética para usted.
+                </p>
+
+                <div class="ai-input-wrapper">
+                    <textarea id="ai-prompt" class="ai-textarea" placeholder="Ejemplo: 'Quiero desaparecer una semana en un lugar donde solo escuche el océano, sin ver a nadie más. Deseo reconectar conmigo mismo, beber buen vino y disfrutar del más absoluto silencio. El presupuesto es ilimitado...'"></textarea>
+                    
+                    <button id="ai-generate-btn" class="btn btn-light" style="padding: 16px 50px;">
+                        ✨ Revelar mi destino
+                    </button>
+
+                    <div id="ai-loading" class="ai-loading pulse">
+                        Consultando la red de contactos exclusivos...
+                    </div>
+
+                    <div id="ai-result" class="ai-result-box">
+                        <!-- El resultado generado por Gemini aparecerá aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios VIP -->
+    <section id="servicios" class="section-padding services-section">
+        <div class="container">
+            <div class="services-wrapper">
+                <div class="services-content fade-in-up">
+                    <span class="text-accent" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">AURA Privilege</span>
+                    <h2 style="font-size: 2.5rem; margin: 15px 0 40px 0;">Más allá de la primera clase</h2>
+                    
+                    <div class="service-item">
+                        <h4>Asistencia Global 24/7</h4>
+                        <p>Un Private Concierge dedicado a usted, anticipando cada necesidad antes de que surja, en cualquier huso horario.</p>
+                    </div>
+                    
+                    <div class="service-item">
+                        <h4>Logística Privada</h4>
+                        <p>Gestión integral de jets privados, traslados en helicóptero y yates con tripulación de élite.</p>
+                    </div>
+
+                    <div class="service-item">
+                        <h4>Accesos Blancos</h4>
+                        <p>Visitas privadas a museos a puerta cerrada, cenas en locaciones históricas y reservas en restaurantes imposibles.</p>
+                    </div>
+                </div>
+                
+                <div class="services-image fade-in-up" style="transition-delay: 0.3s;">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070&auto=format&fit=crop" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contacto -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Logo -->
+                <div class="fade-in-up">
+                    <div class="footer-logo">AURA<span>.</span></div>
+                    <p style="color: #888; margin-top: 20px; font-size: 0.9rem;">El arte de viajar, redefinido para los pocos que exigen lo absoluto.</p>
+                </div>
+
+                <!-- Col 2: Enlaces -->
+                <div class="footer-links fade-in-up" style="transition-delay: 0.2s;">
+                    <div>
+                        <h5>Navegación</h5>
+                        <ul>
+                            <li><a href="#inicio">Inicio</a></li>
+                            <li><a href="#experiencias">Colección</a></li>
+                            <li><a href="#concierge-ia">Concierge IA</a></li>
+                            <li><a href="#servicios">Privilege</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>Legal</h5>
+                        <ul>
+                            <li><a href="#">Privacidad</a></li>
+                            <li><a href="#">Términos y Condiciones</a></li>
+                            <li><a href="#">Política de Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Col 3: Formulario -->
+                <div class="fade-in-up" style="transition-delay: 0.4s;">
+                    <h5 style="color: var(--secondary-color); font-size: 1rem; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase;">Solicite una Consulta</h5>
+                    <form id="contact-form" class="contact-form">
+                        <input type="text" id="name" placeholder="Su Nombre" required>
+                        <input type="email" id="email" placeholder="Su Correo Electrónico" required>
+                        <button type="submit" class="btn btn-light" style="width: 100%; border-color: #555; padding: 12px;">Enviar Petición</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2024 Aura Voyages. Todos los derechos reservados. Diseñado para la excelencia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Message Box -->
+    <div id="message-box" class="message-box">
+        Su petición ha sido recibida. Nuestro Concierge le contactará en breve.
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Efecto Scroll Header
+            const header = document.getElementById('main-header');
+            const menuLinks = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 2. Menú Móvil
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                if(navMenu.classList.contains('active')) {
+                    menuToggle.innerHTML = '✕';
+                    menuToggle.style.color = '#fff';
+                } else {
+                    menuToggle.innerHTML = '☰';
+                    menuToggle.style.color = 'inherit';
+                }
+            });
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuToggle.innerHTML = '☰';
+                });
+            });
+
+            // 3. Animaciones Scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.fade-in-up');
+            animatedElements.forEach(el => observer.observe(el));
+
+            // 4. Formulario de Contacto
+            const form = document.getElementById('contact-form');
+            const msgBox = document.getElementById('message-box');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                msgBox.textContent = "Su petición ha sido recibida. Nuestro Concierge le contactará en breve.";
+                msgBox.classList.add('show');
+                form.reset();
+                setTimeout(() => { msgBox.classList.remove('show'); }, 4000);
+            });
+
+            // =====================================================================
+            // 5. INTEGRACIÓN API GEMINI (CONCIERGE IA)
+            // =====================================================================
+            const apiKey = ""; // La clave API será inyectada en tiempo de ejecución
+            const btnGenerate = document.getElementById('ai-generate-btn');
+            const promptInput = document.getElementById('ai-prompt');
+            const loadingIndicator = document.getElementById('ai-loading');
+            const resultBox = document.getElementById('ai-result');
+
+            // Función de retraso para el backoff exponencial
+            const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+            // Llamada a la API con Backoff Exponencial
+            async function callGeminiAPI(userText) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const systemPrompt = "Eres el Concierge Privado y Diseñador de Viajes de AURA VOYAGES, una agencia de viajes de ultra lujo. Un cliente de alto nivel te ha dado una breve descripción de lo que busca experimentar o sentir. Tu tarea es proponer UN destino extraordinario, remoto y sumamente exclusivo en el mundo, y dar un brevísimo itinerario de 3 días diseñado a medida. El tono debe ser poético, inmersivo, sumamente elegante, discreto y dirigido a alguien que tiene acceso a lo mejor del mundo. Usa formato HTML simple (<h3>, <b>, <i>, <br>, <p>) para estructurar tu respuesta de forma visualmente atractiva. No saludes con 'Hola' ni uses frases cliché, ve directo a presentar la propuesta inspiradora. Mantén la respuesta por debajo de las 250 palabras. Responde siempre en español.";
+
+                const payload = {
+                    contents: [{ parts: [{ text: userText }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] }
+                };
+
+                const options = {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                };
+
+                // Lógica de Backoff Exponencial (Retries: 1s, 2s, 4s, 8s, 16s)
+                const delays = [1000, 2000, 4000, 8000, 16000];
+                let lastError = null;
+
+                for (let i = 0; i < delays.length + 1; i++) {
+                    try {
+                        const response = await fetch(url, options);
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        
+                        const data = await response.json();
+                        return data.candidates?.[0]?.content?.parts?.[0]?.text || "No se pudo generar una propuesta en este momento.";
+                    } catch (error) {
+                        lastError = error;
+                        if (i < delays.length) {
+                            await sleep(delays[i]); // Esperar antes de reintentar
+                        }
+                    }
+                }
+                throw lastError; // Si todos fallan
+            }
+
+            btnGenerate.addEventListener('click', async () => {
+                const text = promptInput.value.trim();
+                
+                if (!text) {
+                    msgBox.textContent = "Por favor, describa sus deseos de viaje primero.";
+                    msgBox.style.backgroundColor = "#aa3333";
+                    msgBox.classList.add('show');
+                    setTimeout(() => { 
+                        msgBox.classList.remove('show'); 
+                        setTimeout(() => msgBox.style.backgroundColor = "var(--accent-color)", 500);
+                    }, 3000);
+                    return;
+                }
+
+                // Estado de carga
+                btnGenerate.disabled = true;
+                promptInput.disabled = true;
+                resultBox.style.display = 'none';
+                loadingIndicator.style.display = 'block';
+
+                try {
+                    const aiResponseHTML = await callGeminiAPI(text);
+                    
+                    // Mostrar resultado
+                    resultBox.innerHTML = aiResponseHTML;
+                    resultBox.style.display = 'block';
+                    
+                } catch (error) {
+                    resultBox.innerHTML = `<p style="color: #ff6b6b;">Lamentamos el inconveniente. Nuestra red está experimentando alta demanda. Por favor, intente de nuevo más tarde o contacte directamente a nuestro Concierge.</p>`;
+                    resultBox.style.display = 'block';
+                } finally {
+                    // Restaurar estado
+                    btnGenerate.disabled = false;
+                    promptInput.disabled = false;
+                    loadingIndicator.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
